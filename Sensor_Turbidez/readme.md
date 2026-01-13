@@ -10,9 +10,6 @@ Para a construção desse projeto é possivel obtar entre usar o aplicativo do A
 - Instalar ESP32 dev module
 - Instalar ADXL345
 
-**VS CODE**
-- FAZER ESSA PARTE
-
 
 ## Teste
 

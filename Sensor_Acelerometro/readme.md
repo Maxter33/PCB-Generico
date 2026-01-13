@@ -11,7 +11,9 @@ Para a construção desse projeto é possivel obtar entre usar o aplicativo do A
 - Instalar ADXL345
 
 **VS CODE**
-- FAZER ESSA PARTE
+- Instalar a extensão PLatformIo IDE na aba de extensões 
+- Adicione o arquivo platformio.ini
+    lib_des = adafruit/Adafruit ADXL345
 
 
 ## Teste
