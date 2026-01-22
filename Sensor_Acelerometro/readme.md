@@ -18,42 +18,42 @@ Para a construção desse projeto é possivel obtar entre usar o aplicativo do A
 
 ## Teste
 
-Para realizar os teste necessarios basta fazer o upload do codigo e pegando com cuidado o PCB (para não estragar o cabo) move ele em eixos unicos, tentando não mover em outro eixo. Se caso mostrar os valores esperados teremos a confirmação que esta funcionando   
+Para realizar o teste de depuração necessario basta fazer o upload do codigo e pegando com cuidado o PCB (para não estragar o cabo) move ele em eixos unicos, tentando não mover em outro eixo. Se caso mostrar os valores esperados teremos a confirmação que esta funcionando   
 
 **Codigo Teste (em arduino)**
 
-    #include <Wire.h>
-    #include <Adafruit_Sensor.h>
-    #include <Adafruit_ADXL345_U.h>
+  #include <Wire.h>
+  #include <Adafruit_Sensor.h>
+  #include <Adafruit_ADXL345_U.h>
 
-    Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified(123);
+  Adafruit_ADXL345_Unified accel = Adafruit_ADXL345_Unified(123);
 
-    void setup() {
-    Serial.begin(9600);
+  void setup() {
+  Serial.begin(9600);
 
-     if (!accel.begin()) {
-        Serial.println("ADXL345 nao encontrado!");
-        while (1);
-    }
+  if (!accel.begin()) {
+      Serial.println("ADXL345 nao encontrado!");
+      while (1);
+  }
 
-    accel.setRange(ADXL345_RANGE_2_G); // ±2g
-    Serial.println("ADXL345 pronto!");
-    }
+  accel.setRange(ADXL345_RANGE_2_G); // ±2g
+  Serial.println("ADXL345 pronto!");
+  }
 
-    void loop() {
-    sensors_event_t event;
-    accel.getEvent(&event);
+  void loop() {
+  sensors_event_t event;
+  accel.getEvent(&event);
 
-    Serial.print("X: ");
-    Serial.print(event.acceleration.x);
-    Serial.print("  Y: ");
-    Serial.print(event.acceleration.y);
-    Serial.print("  Z: ");
-    Serial.print(event.acceleration.z);
-    Serial.println(" m/s^2");
+  Serial.print("X: ");
+  Serial.print(event.acceleration.x);
+  Serial.print("  Y: ");
+  Serial.print(event.acceleration.y);
+  Serial.print("  Z: ");
+  Serial.print(event.acceleration.z);
+  Serial.println(" m/s^2");
 
-    delay(500);
-    }
+  delay(500);
+  }
 
 Para acessar o **serial monitor** basta ir em ferramentas (tools) e clicar em monitor serial (serial monitor), ou ctrl + shift + M. E arrumar o canal em que esta sendo enviado (neste caso 9600U).
 
